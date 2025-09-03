@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <%- include('./Base/head') %>
+    <title>Blog View</title>
+    <link rel="stylesheet" href="/CssFolder/blogView.css">
+</head>
+
+<body>
+  <%- include('./Base/nav') %>
+    <div class="container mt-4">
+      <div class="box1">
+        <div class="userDetail">
+          <div class="userImage">
+            <% console.log(getBlog.blogCreateByImage) %>
+            <img src="<%= getBlog.blogCreateByImage %>" alt="">
+          </div>
+          <h5>
+            <%= getBlog.title %>
+          </h5>
+        </div>
+        <div class="image">
+          <img src="<%= getBlog.blogImage %>" alt="NoImage Found">
+        </div>
+        <pre class="mt-3"><%= getBlog.body %></pre>
+      </div>
+
+      <div class="commentArea">
+        <form method="post" action="/blog/comment/<%= getBlog._id %>">
+    
+            <div class="mb-3">
+              <label for="exampleInputPassword1" class="form-label">comment</label>
+              <input type="text" name="comment" class="form-control" id="exampleInputPassword1">
+            </div>
+    
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+      </div>
+
+      <div class="showCommentArea">
+        <div class="comment box">
+          <% if(locals.getCommentById){ 
+            getCommentById.forEach((elem) => {
+              %>
+          <ul>
+            <li>
+              <div class="cardBox">
+                <div class="image">
+                  <img src="<%= elem.commentByImage %> " alt="No Image Found ">
+                </div>
+                <div class="detail">
+                  <h4><%= elem.commentByName %></h4>
+                  <h6><%= elem.comment %></h6>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <%  
+        })
+        }
+         %>
+        </div>
+      </div>
+    </div>
+    <%- include('./Base/script') %>
+</body>
+
+</html>

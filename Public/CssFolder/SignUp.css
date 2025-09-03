@@ -1,0 +1,11 @@
+.container {
+
+    position: relative;
+    width: 100%;
+}
+
+.box {
+    padding: 20px;
+    width: 40%;
+    margin: auto;
+}

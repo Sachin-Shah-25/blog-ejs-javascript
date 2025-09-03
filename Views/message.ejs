@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <%- include('./Base/head') %>
+        <title>Create Blog</title>
+        <link rel="stylesheet" href="/CssFolder/message.css">
+</head>
+
+<body>
+    <%- include('./Base/nav') %>
+
+        <div class="container">
+            <div class="box">
+                <% if(locals.Success){ %>
+                    <div class="alert alert-primary" role="alert">
+                        <%= Success %>
+                    </div>
+                    <h1>Account Created Successfully</h1>
+                    <% } else{ %>
+                        <div class="alert alert-danger" role="alert">
+                            Something Went Wrong
+                          </div>
+                        <h1>Please Try Again </h1>
+                        <% } %>
+                            <div class="buttons">
+                                <a href="/">Back To Home</a>
+                                <% if(locals.Success){ %>
+                                    <a href="/blog/createblog">Create Blog</a>
+                                    <% } else{ %>
+                                        <a href="/user/signup">Create An Account</a>
+                
+                                        <% } %>
+                            </div>
+            </div>
+        </div>
+        <%- include('./Base/script') %>
+</body>
+
+</html>

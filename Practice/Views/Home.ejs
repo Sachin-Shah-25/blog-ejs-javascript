@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+</head>
+
+<body>
+    <h1>This is the Home Page</h1>
+    
+    <form action="/user/jquery" method="get">
+        <p>Form Element </p>
+        <button type="submit">Submit</button>
+    </form>
+    <button id="fetchData">Fetch Data</button>
+    <div id="getData">
+    <div class="bog">
+
+    </div>    
+    </div>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim, neque.</p>
+<button id="sendData">Data Send </button>
+<div id="addData"></div>
+<h2></h2>
+<input type="file" name="" accept="image/*" id="">
+      
+</body>
+<script src="/JQ/jquery-3.7.1.js"></script>
+<script>
+$(document).ready(function(){
+    console.log($('p').text());
+    $('#fetchData').click(function(){
+        $.ajax({
+            url:'/user/jquery',
+            type:'GET',
+            contentType:'json',          
+            success:function(data,status,xhr){
+                $('#getData').html(`<h1> ${data.message}</h1> `);
+            },
+            error:function(xhr,status,err){
+                $('#getData').html(`<h1> ${status} : ${err}</h1> `);
+            }
+            
+        })
+    });
+    $('#sendData').click(function(){
+        console.log("YOu clic");
+       const formData= new FormData();
+       formData.append("Hello","Hi");
+        $.ajax({
+        url:'user/jquery',
+        type:'POST',
+        contentType:"application/json",
+        body:formData,
+     
+        success:function(data,status,xhr){
+            $('#addData').html(`<p> ${data.message} </p>`);
+        },
+        error:function(data,status,err){
+            $('#addData').html(`<p>${status} : ${err} </p>`);
+        }
+       });
+    });
+ $('input').change(function(e){
+    console.log(e);
+    console.log($('input').val());  w
+ })
+})
+
+// $(document).ready(function() {
+//     $('#fetchData').click(function() {
+//         $.ajax({
+//             url: '/user/jquery', // AJAX request to our Express server
+//             type: 'GET',
+//             dataType: 'json',
+//             success: function(response) {
+//                 // Display the fetched data in the resultContainer div
+//                 $('#getData').html(`
+//                     <h2>${response.message}</h2>
+                   
+//                 `);
+//             },
+//             error: function(xhr, status, error) {
+//                 // Handle any errors that occur during the request
+//                 $('#resultContainer').html(`
+//                     <p>An error occurred: ${status} ${error}</p>
+//                 `);
+//             }
+//         });
+//     });
+// });
+
+</script>
+</html>

@@ -1,0 +1,113 @@
+.container{
+
+
+}
+.box1{
+    width: 100%;
+    margin: auto;
+}
+h5{
+    color: rgb(88, 83, 83);
+}
+
+.userDetail{
+    width: 100%;
+    height: 60px;
+    display: flex;
+    gap: 20px;
+    align-items: end;
+}
+.userImage{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    img{
+        width: 100%;
+        height: 100%;
+        border: 2px solid black ;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+}
+ .image{
+    width: 60%;
+    height: 100%;
+    border: 1px solid gray;
+    margin-top: 20px;
+}
+.image img{
+    width: 100%;
+    height: 100%;
+}
+.mt-3{
+    width: 100%;
+    min-height: 250px;
+    max-height: 100%;
+   
+}
+
+.showCommentArea{
+    width: 100%;
+    height: 100%;
+    margin-top: 50px;
+
+    .box{
+        width: 100%;
+        height: 100%;
+
+        ul{
+            width: 100%;
+            padding: 0;
+            li{
+                list-style-type: none;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+               
+            }
+        }
+    }
+
+}
+.cardBox{
+    width: 100%;
+    display: flex !important ;
+    border: none;
+    flex-direction: row;
+    align-items: start;
+    .image{
+        width: 50px;
+        height: 50px;
+        border: none;
+        border-radius: 50%;
+        border: 2px solid black;
+        
+        img{
+            border-radius: 50%;
+            width: 100%;
+            height: 100%;
+        }
+    }
+    h4{
+        margin-left: 10px;
+        font-size: 14px;
+    }
+    
+}
+
+li .detail{
+    width: calc(100% - 50px);
+    margin-left: 5px;
+    height: 100%;
+    h4{
+        font-size:20px;
+      margin-top: 14px;
+      margin-bottom: 0px;
+      
+    }
+    h6{
+        margin-top: 10px;
+        margin-left: 10px;
+        font-size: 14px;
+    }
+}

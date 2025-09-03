@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('./Base/head') %>
+    <title>Home Page</title>
+    <link rel="stylesheet" href="/CssFolder/Home.css">
+</head>
+
+<body>
+  <%- include('./Base/nav') %>
+    <div class="container mt-3">
+
+      <div class="userProfile">
+        <form action="/user/setprofile" method="post" enctype="multipart/form-data">
+        <div class="userImg">
+        <% if(locals.Success){  console.log("fine ",Success)  %>
+            <img src="<%= Success %>" alt="userImage" name="userImage" id="userImage">
+         <% } 
+         else { console.log("Defual ") %>
+            
+            <img src="/Image/Profile.png" alt="userImage" name="userImage" id="userImage">
+        <%  } %>
+        </div>
+        <h5>Unknow</h5>
+        <input type="file" accept="image/*" name="userImage" >
+        <button type="submit">Upload</button>
+      </form>
+      </div>
+      <div class="row row-cols-3">
+        <% if(locals.getBlogs) {
+           getBlogs.forEach((elem)=>{ %>
+
+          <div class="col"> 
+            <div class="card col" style="width: 18rem">
+              <img src="<%= elem.blogImage %> " class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <%= elem.title %>
+                </h5>
+                <a href="/blog/blogview/<%= elem._id %>" class="btn btn-primary">View</a>
+              </div>
+            </div>
+          </div>
+          <% }) } %>
+      </div>
+    </div>
+
+      <%- include('./Base/script') %>
+</body>
+
+</html>
